@@ -9,7 +9,7 @@ geojson_path = os.path.join(BASE_DIR, "parks.geojson")
 output_path = os.path.join(BASE_DIR, "mmr_ultimate_map.html")
 
 if not os.path.exists(geojson_path):
-    print("❌ Error: Could not find 'parks.geojson'!")
+    print("Error: Could not find 'parks.geojson'!")
     print("Make sure it is saved in the same folder as this script.")
     exit()
 
@@ -42,7 +42,7 @@ mumbai_map = folium.Map(
 )
 
 # Added the base tile layer manually with control = False
-folium.TileLayer("Cartodb Positron", control=False,
+folium.TileLayer("OpenStreetMap", control=False,
     min_zoom=12,
     max_zoom=17,
     bounds=mmr_bounds).add_to(mumbai_map)
